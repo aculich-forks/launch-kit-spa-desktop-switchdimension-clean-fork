@@ -50,7 +50,7 @@ npm --version
 ### 1. Clone the repository
 
 ```bash
-git clone <your-repo-url> my-app
+git clone https://github.com/aculich-forks/launch-kit-spa-desktop-switchdimension-clean-fork.git my-app
 cd my-app
 ```
 
@@ -186,6 +186,18 @@ npm run build
 ```
 
 Deploy `apps/web/dist` to any static host or CDN, and run the API (e.g. `node dist/index.js` from `apps/api`, or your host’s Node runtime). Or run both in a single Railway (or similar) container.
+
+## Deploy to Render
+
+This repo includes a [Render Blueprint](https://render.com/docs/blueprint-spec) (`render.yaml`) at the repo root.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aculich-forks/launch-kit-spa-desktop-switchdimension-clean-fork/tree/main)
+
+1. Click the button, connect this repo, set **Blueprint Path** to `render.yaml`, create the Blueprint.
+2. In the Dashboard set env vars: **launchkit-api** — `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`; **launchkit-web** — `VITE_CLERK_PUBLISHABLE_KEY`, `VITE_API_URL` (e.g. `https://launchkit-api.onrender.com`).
+3. Add your Render URLs in the [Clerk Dashboard](https://dashboard.clerk.com) (Configure → Paths).
+
+If Render says "render.yaml not found", [grant the Render GitHub App access](https://github.com/apps/render/installations/new) to `aculich-forks/launch-kit-spa-desktop-switchdimension-clean-fork`, then Retry.
 
 ## Why This Stack
 
